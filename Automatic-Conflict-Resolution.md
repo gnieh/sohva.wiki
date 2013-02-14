@@ -15,4 +15,21 @@ The conflict resolution algorithm is quite simple but should be OK for most of t
 
 ## Algorithm
 
-At the beginning the conflict resolver is given some retry credit which is the amount of times to retry to save to save before failing. According `-1` gives infinite credit to retry.
+At the beginning the conflict resolver is given some retry credit which is the amount of times to retry to save to save before failing. According a credit of `-1` gives infinite credit to retry.
+
+So, there was a potential conflict to resolve:
+
+1. Retrieve the base document from the couchdb instance (the one with the revision known by the client)
+1. Retrieve the most recent document from the couchdb instance
+1. Compute the diff between the base document and the last version
+1. Compute the diff between the base document and the version to save
+1. See how these diffs diverges
+  * which parts changed in neither of them
+  * which parts changed in one and not both
+  * which parts changed in both
+1. Create the new document as follows:
+  * parts that remain unchanged in both document are kept
+  * parts that change in only one document are changed in the resulting document
+  * parts that change in both documents are taken from the client document (so the client always wins, and represents logically the most recent version)
+
+As you can see, this is pretty much a standard three-way merge except that conflicts are resolved by always taking the client version.
