@@ -33,3 +33,7 @@ So, there was a potential conflict to resolve:
   * parts that change in both documents are taken from the client document (so the client always wins, and represents logically the most recent version)
 
 As you can see, this is pretty much a standard three-way merge except that conflicts are resolved by always taking the client version.
+
+This process is repeated until either
+* the document could be saved
+* the credit is completely used, in which case a `ConflictException` is raised
