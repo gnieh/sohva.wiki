@@ -24,6 +24,8 @@ Assuming both points mentioned above are true, we can now define how the diff is
   * `_id` won't change
   * `_rev` should not be taken into account in the diff
 
+The `Diff` object contains all the changes that occurred between two documents, identified by their respective path.
+
 ## Patch Algorithm
 
 At the beginning the conflict resolver is given some retry credit which is the amount of times to retry to save to save before failing. According a credit of `-1` gives infinite credit to retry.
