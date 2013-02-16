@@ -13,7 +13,18 @@ The conflict resolution algorithm is quite simple but should be OK for most of t
 * most of the modifications in json arrays are either value changes, deleted indexes or value appended to the array
 * updates are not to frequent on one given document
 
-## Algorithm
+## Diff Algorithm
+
+The first thing to do, is to define how to compute a diff between two documents. Any generic diff algorithm could make it, but we are in a specific case for several reasons:
+* we know we are dealing with json objects
+* we assume that the global structure of the documents won't change drastically between two updates (if this is not the case, your scala code looks probably weird)
+
+Assuming both points mentioned above are true, we can now define how the diff is computed, taking into account that:
+* json objects from the database have an `_id` and a `_rev` field that are strings which respect
+  * `_id` won't change
+  * `_rev` should not be taken into account in the diff
+
+## Patch Algorithm
 
 At the beginning the conflict resolver is given some retry credit which is the amount of times to retry to save to save before failing. According a credit of `-1` gives infinite credit to retry.
 
