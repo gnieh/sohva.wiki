@@ -13,10 +13,10 @@ The conflict resolution algorithm is quite simple but should be OK for most of t
 * most of the modifications in json arrays are either value changes, deleted indexes or value appended to the array
 * updates are not to frequent on one given document
 
-## Diff Algorithm
+## Diff Algorithm and Patch Format
 
 The first thing to do, is to define how to compute a diff between two documents. Any generic diff algorithm could make it, but we are in a specific case for several reasons:
-* we know we are dealing with json objects
+* we know we are dealing with json values
 * we assume that the global structure of the documents won't change drastically between two updates (if this is not the case, your scala code looks probably weird)
 
 Assuming both points mentioned above are true, we can now define how the diff is computed, taking into account that:
@@ -24,9 +24,18 @@ Assuming both points mentioned above are true, we can now define how the diff is
   * `_id` won't change
   * `_rev` should not be taken into account in the diff
 
-The `Diff` object contains all the changes that occurred between two documents, identified by their respective path.
+A `Diff` object is a [json patch](http://tools.ietf.org/html/draft-ietf-appsawg-json-patch-10) object, which basically consists of a list of operations to sequentially apply to the Json value.
 
-## Patch Algorithm
+This patch is computed as follows:
+* if the values are both json objects, the algorithm recursively computes the diff for each field
+  * if fields are equal, then it's trivial, go to the next field
+  * if fields have different values, compute the diff of these values
+  * if a field was deleted, a remove operation is added to the patch
+  * if a field was added, an add operation is added to the patch
+* if the values are both arrays, the difference between them is computed by using a patience based algorithm. Find the longest common subsequence and then add/remove/replace the values that are different
+* if the values are different, add a replace operation to the patch
+
+## Resolver Algorithm
 
 At the beginning the conflict resolver is given some retry credit which is the amount of times to retry to save to save before failing. According a credit of `-1` gives infinite credit to retry.
 
