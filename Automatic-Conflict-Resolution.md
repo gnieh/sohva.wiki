@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 ## Introduction
 
 This feature is experimental and is under development in branch [`resolver`](https://github.com/gnieh/sohva/tree/resolver).
@@ -18,13 +20,13 @@ Setting the credit to `0` or less gives infinite try credits to this database.
 
 Several strategies are available by default:
 * `BarneyStinsonStrategy` – This strategy is based on the simple rule _New is always better_. If a different revision of the document was saved in the database, Sohva will simply overwrite it with the new document.
-* `ThreeWayMergeStrategy` – This strategy implements a simple three way merge (see details below) iwth priority to the client version in case diff conflicts exist on a specific path.
+* `ThreeWayMergeStrategy` – This strategy implements a simple three way merge (see technical details below if you wish) with priority to the client version in case diff conflicts exist on a specific path in the document. Changes applied to non conflicting paths are all taken into account. Basically, it tries to be equivalent to what would have been done if you had modified the revision that was saved before yours.
 
 It is easy to add new strategies by implementing `gnieh.sohva.strategy.Strategy`
 
 ***
 
-The remainder of this page is more technical and explains how the three way merge strategy works.
+The remainder of this page is more technical and explains how the three way merge strategy works. If you just want to use Sohva, you do not need to read it...
 
 ***
 
