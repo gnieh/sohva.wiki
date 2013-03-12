@@ -1,17 +1,32 @@
 ## Introduction
 
+This feature is experimental and is under development in branch [`resolver`](https://github.com/gnieh/sohva/tree/resolver).
+
 When one wants to save a document in a couchdb instance, the revision identifier of the document to save is used to determine whether this is the most recent version. If the revision from the document to save defers from the one stored in the database instance, a conflict happens and the document is not save into the database.
 
 Usually one has to resolve the conflict by hand and retry to save the document, hoping that nobody else changed the document during resolving. Repeat this until saving works.
 
-The conflict resolution process may be tedious and implement it in each client application.
+The conflict resolution process may be tedious and implement it in each client application is quite repetitive.
 
-Sohva proposes a way to manage conflict itself so that client code does not have to do.
+Sohva introduces a way to manage conflict automatically so that client code does not have to do. The only thing to do is to choose how the conflict are resolved and how many attempts to store are made. By default, Sohva only tries once before throwing a conflict exception, but this is configurable. This configuration can be individual to each database even inside the same client. This allows for quite fine-grained conflict management with different settings for different databases
 
-The conflict resolution algorithm is quite simple but should be OK for most of the conflicts encountered. It should be quite good if the following invariants are respected:
-* most of the modifications in json objects are value changes, not field additions/deletions
-* most of the modifications in json arrays are either value changes, deleted indexes or value appended to the array
-* updates are not to frequent on one given document
+```scala
+val couch = new CouchClient
+val db = couch.database("my_database", credit = 5, strategy = MyStrategy)
+```
+Setting the credit to `0` or less gives infinite try credits to this database.
+
+Several strategies are available by default:
+* `BarneyStinsonStrategy` – This strategy is based on the simple rule _New is always better_. If a different revision of the document was saved in the database, Sohva will simply overwrite it with the new document.
+* `ThreeWayMergeStrategy` – This strategy implements a simple three way merge (see details below) iwth priority to the client version in case diff conflicts exist on a specific path.
+
+It is easy to add new strategies by implementing `gnieh.sohva.strategy.Strategy`
+
+***
+
+The remainder of this page is more technical and explains how the three way merge strategy works.
+
+***
 
 ## Diff Algorithm and Patch Format
 
@@ -19,12 +34,7 @@ The first thing to do, is to define how to compute a diff between two documents.
 * we know we are dealing with json values
 * we assume that the global structure of the documents won't change drastically between two updates (if this is not the case, your scala code looks probably weird)
 
-Assuming both points mentioned above are true, we can now define how the diff is computed, taking into account that:
-* json objects from the database have an `_id` and a `_rev` field that are strings which respect
-  * `_id` won't change
-  * `_rev` should not be taken into account in the diff
-
-A `Diff` object is a [json patch](http://tools.ietf.org/html/draft-ietf-appsawg-json-patch-10) object, which basically consists of a list of operations to sequentially apply to the Json value.
+Assuming both points mentioned above are true, we can now define how the diff is computed. A `Diff` object is a [json patch](http://tools.ietf.org/html/draft-ietf-appsawg-json-patch-10) object, which basically consists of a list of operations to sequentially apply to the Json value.
 
 This patch is computed as follows:
 * if the values are both json objects, the algorithm recursively computes the diff for each field
