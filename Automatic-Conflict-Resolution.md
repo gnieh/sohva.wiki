@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Introduction
 
 This feature is experimental and is under development in branch [`resolver`](https://github.com/gnieh/sohva/tree/resolver).
