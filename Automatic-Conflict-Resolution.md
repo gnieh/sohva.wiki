@@ -1,6 +1,6 @@
 ## Introduction
 
-This feature is experimental and is under development in branch [`resolver`](https://github.com/gnieh/sohva/tree/resolver).
+This feature is experimental and is still under development.
 
 When one wants to save a document in a couchdb instance, the revision identifier of the document to save is used to determine whether this is the most recent version. If the revision from the document to save defers from the one stored in the database instance, a conflict happens and the document is not save into the database.
 
