@@ -6,18 +6,18 @@ To use sohva in your project, if you are using maven, just add the following dep
 ```xml
 <dependency>
   <groupId>org.gnieh</groupId>
-  <artifactId>sohva_2.9.2</artifactId>
-  <version>0.1</version>
+  <artifactId>sohva_${scala.version}</artifactId>
+  <version>0.2</version>
 </dependency>
 ```
 
 If you are using sbt, simply add the following line to your project descriptor:
 
 ```scala
-libraryDependencies += "org.gnieh" % "sohva_2.9.2" % "0.1"
+libraryDependencies += "org.gnieh" %% "sohva" % "0.2"
 ```
 
-A Snapshot version is published in the Maven Central Snapshot repository. Add it to your resolver or repositories and you can use the version 0.2-SNAPSHOT of the module sohva-client (it is compiled against Scala 2.9.2 and 2.10)
+Sohva is compiled against scala `2.9.2` and `2.10`
 
 Basic Usage
 -----------
@@ -136,4 +136,4 @@ authTest.saveDoc(Test("test2", "this is another test document")())!
 Documentation
 -------------
 
-The ScalaDoc can be found there: http://www.gnieh.org/sohva/old/api/
+The ScalaDoc can be found there: http://www.gnieh.org/sohva/api/
