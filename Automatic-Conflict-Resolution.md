@@ -1,6 +1,6 @@
 ## Introduction
 
-This feature is experimental and is still under development.
+This feature is experimental! Do not hesitate to [report](https://github.com/gnieh/sohva/issues/new) any problem you encounter.
 
 When one wants to save a document in a couchdb instance, the revision identifier of the document to save is used to determine whether this is the most recent version. If the revision from the document to save defers from the one stored in the database instance, a conflict happens and the document is not save into the database.
 
@@ -18,9 +18,81 @@ Setting the credit to `0` or less gives infinite try credits to this database.
 
 Several strategies are available by default:
 * `BarneyStinsonStrategy` – This strategy is based on the simple rule _New is always better_. If a different revision of the document was saved in the database, Sohva will simply overwrite it with the new document.
-* `ThreeWayMergeStrategy` – This strategy implements a simple three way merge (see technical details below if you wish) with priority to the client version in case diff conflicts exist on a specific path in the document. Changes applied to non conflicting paths are all taken into account. Basically, it tries to be equivalent to what would have been done if you had modified the revision that was saved before yours.
+* `StructuralMergeStrategy` – This strategy implements a simple structural merge of the patches (see the rules below). Basically, it tries to be equivalent to what would have been done if you had modified the revision that was saved before yours.
 
 It is easy to add new strategies by implementing `gnieh.sohva.strategy.Strategy`
+
+## Structural Merge Strategy Rules
+
+In the following table `BD` stands for the patch from base document to the one in the database, `BC` stands for the patch from the base document to the one one wants to save, and `DC` is the computed patch from the document in the database to the one one wants to save. The rules for the structural merge strategy are:
+
+<table style="border-collapse: collapse; border: 1px solid black">
+ <tr>
+   <th style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">`BD`</th>
+   <th style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">`BC`</th>
+   <th style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: center">`DC`</th>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed (`BC`)</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Deleted</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Added</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Added</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Added</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Added</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Added (`BC`)</td>
+ </tr>
+ <tr>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Not Changed</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Added</td>
+   <td style="border-width: 1px; padding: 3px; border: 1px solid black; text-align: right">Added</td>
+ </tr>
+</table>
 
 ***
 
@@ -47,24 +119,13 @@ This patch is computed as follows:
 
 ## Resolver Algorithm
 
-At the beginning the conflict resolver is given some retry credit which is the amount of times to retry to save to save before failing. According a credit of `-1` gives infinite credit to retry.
+At the beginning the conflict resolver is given some retry credit which is the amount of times to retry to save to save before failing.
 
 So, there was a potential conflict to resolve:
 
 1. Retrieve the base document from the couchdb instance (the one with the revision known by the client)
 1. Retrieve the most recent document from the couchdb instance
-1. Compute the diff between the base document and the last version
-1. Compute the diff between the base document and the version to save
-1. See how these diffs diverges
-  * which parts changed in neither of them
-  * which parts changed in one and not both
-  * which parts changed in both
-1. Create the new document as follows:
-  * parts that remain unchanged in both document are kept
-  * parts that change in only one document are changed in the resulting document
-  * parts that change in both documents are taken from the client document (so the client always wins, and represents logically the most recent version)
-
-As you can see, this is pretty much a standard three-way merge except that conflicts are resolved by always taking the client version.
+1. Apply the strategy to the three document `base`, `last` and `current`
 
 This process is repeated until either
 * the document could be saved
