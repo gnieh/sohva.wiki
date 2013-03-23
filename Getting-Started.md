@@ -92,7 +92,7 @@ And voilà!
 Getting Asynchronous
 --------------------
 
-Did you noticed so far we imported stuffs from `gnieh.sohva.sync` package. Thus, so far every call to a method that queries the database is synchronous?
+Did you noticed so far we imported stuffs from `gnieh.sohva.sync` package? Thus, so far every call to a method that queries the database is synchronous.
 
 Actually, by default, all the methods that send requests to the database server do this in an asynchronous way and return immediately. So _what if this method returns a document fetched from the server?_ you'll ask. Well, these methods return a `Promise` object that encapsulates the value that will be eventually returned in response to the query. Sohva is based on the http library [Dispatch](http://dispatch.databinder.net/Dispatch.html), so to understand what the `Promise` object does, take a look at the documentation of this project.
 
