@@ -25,7 +25,7 @@ Basic Usage
 First of all you should import all the stuffs to work with couchdb:
 
 ```scala
-import gnieh.sohva._
+import gnieh.sohva.sync._
 ```
 
 In Sohva, all starts with an instance of `CouchClient` which gives all the indication on the server location and port.
@@ -41,7 +41,7 @@ Once you have a `CouchClient` instance, you can access a database by using the `
 
 ```scala
 val database = couch.database("test")
-database.create!
+database.create
 ```
 
 Pretty easy, huh?
@@ -53,22 +53,22 @@ So a couchdb document is a json object that **must** have at least one field nam
 Let's say one wants to save a test document into the above created database, the class representing this document may look like this:
 
 ```scala
-case class Test(_id: String, value: String)(val _rev: Option[String] = None)
+case class Test(_id: String, value: String, _rev: Option[String] = None)
 ```
 
-So we defined a class that has three attributes `_id`, `value` and `_rev`. we used here two parameter lists to separate the parameters the user has to specify when creating a new document of this type from the ones having default values. It is not mandatory to do so, but that's a convention we used in this project.
+So we defined a class that has three attributes `_id`, `value` and `_rev`.
 
 Then instantiate a test object and save it to the database:
 
 ```scala
-val test = Test("test1", "this is a test")()
-database.saveDoc(test)!
+val test = Test("test1", "this is a test")
+database.saveDoc(test)
 ```
 
 One can then retrieve the saved document by using the `getDocById` method:
 
 ```scala
-val fromDb = database.getDocById[Test]("test1")!
+val fromDb = database.getDocById[Test]("test1")
 ```
 
 That's it!
@@ -92,12 +92,11 @@ And voilà!
 Getting Asynchronous
 --------------------
 
-Did you noticed so far that every call to a method that queries the database is postfixed with an extra `!`?
-Well, if not, don't worry we will explain why in a few seconds.
+Did you noticed so far we imported stuffs from `gnieh.sohva.sync` package. Thus, so far every call to a method that queries the database is synchronous?
 
-Actually, by default, all the methods that send request to the database server do this in an asynchronous way and return immediately. So _what if this method returns a document fetched from the server?_ you'll ask. Well, these methods return a `Promise` object that encapsulates the value that will be eventually returned in response to the query. Sohva is based on the http library [Dispatch](http://dispatch.databinder.net/Dispatch.html), so to understand what the `Promise` object does, take a look at the documentation of this project.
+Actually, by default, all the methods that send requests to the database server do this in an asynchronous way and return immediately. So _what if this method returns a document fetched from the server?_ you'll ask. Well, these methods return a `Promise` object that encapsulates the value that will be eventually returned in response to the query. Sohva is based on the http library [Dispatch](http://dispatch.databinder.net/Dispatch.html), so to understand what the `Promise` object does, take a look at the documentation of this project.
 
-The extra `!` at the end of the method calls makes these calls block until the response is available to then unpack it from the `Promise` object and return it. Using blocking calls may look easier when starting to work with Sohva, but actually, once you understood the power of `Promise`s, you will probably continue using Sohva without these bangs.
+In the `sync` package, all calls are made synchronous by waiting for the server response before unpacking the returned value and return it (or turn it into an exception if needed). Using blocking calls may look easier when starting to work with Sohva, but actually, once you understood the power of `Promise`s, you will probably continue using Sohva by importing only `gnieh.sohva._`. It exposes the same classes and methods but returning `Promise`s holding the result
 
 Working With Sessions, Authentication and Friends
 -------------------------------------------------
@@ -109,7 +108,7 @@ That is why Sohva provides a simple way to manage users and sessions so you can 
 The `CouchClient` provides user management methods in an object called `users`
 
 ```scala
-val created = couch.users.add("username", "password")!
+val created = couch.users.add("username", "password")
 ```
 
 This call will create a new user with the given `username` and `password`.
@@ -123,17 +122,17 @@ val session = couch.startSession
 The `CouchSession` object returned exposes merely the same interface as `CouchClient` plus some methods to login, logout, test login status, current user, current roles, ... All the queries sent from a `CouchSession` belong to the same session, and are authenticated (if you logged in of course). To login, simply run
 
 ```scala
-session.login("username", "password")!
+session.login("username", "password")
 ```
 
 From now on (and as long as you do not logout or the session does not expire), all database accesses using the `session` object are authenticated as originating from user `username`.
 
 ```scala
-val authTest = session.database("test")!
-authTest.saveDoc(Test("test2", "this is another test document")())!
+val authTest = session.database("test")
+authTest.saveDoc(Test("test2", "this is another test document"))
 ```
 
-Documentation
--------------
+API Documentation
+-----------------
 
 The ScalaDoc can be found there: http://www.gnieh.org/sohva/api/
