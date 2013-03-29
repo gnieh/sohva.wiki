@@ -38,3 +38,40 @@ Commands concerning design documents start with `ddoc`.
   }
 ]
 ```
+
+The other possible actions are
+* `lists`
+* `shows`
+* `filters`
+* `views`
+* `updates`
+* `validate_doc_update`
+and are sent in the following format:
+```json
+[
+  "ddoc",
+  "_design/test",
+  [
+    "lists",
+    "path",
+    "to",
+    "function"
+  ],
+  arg1,
+  arg2,
+  ...
+]
+```
+The path to the function is the path in the design document
+
+A special case is `validate_doc_update` which has the form
+```json
+[
+  "ddoc",
+  "_design/test",
+  [ "validate_doc_update" ],
+  arg1,
+  arg2,
+  ...
+]
+```
