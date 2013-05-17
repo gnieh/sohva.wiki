@@ -94,15 +94,15 @@ Getting Asynchronous
 
 Did you noticed so far we imported stuffs from `gnieh.sohva.sync` package? Thus, so far every call to a method that queries the database is synchronous.
 
-Actually, by default, all the methods that send requests to the database server do this in an asynchronous way and return immediately. So _what if this method returns a document fetched from the server?_ you'll ask. Well, these methods return a `Promise` object that encapsulates the value that will be eventually returned in response to the query. Sohva is based on the http library [Dispatch](http://dispatch.databinder.net/Dispatch.html), so to understand what the `Promise` object does, take a look at the documentation of this project.
+Actually, by default, all the methods that send requests to the database server do this in an asynchronous way and return immediately. So _what if this method returns a document fetched from the server?_ you'll ask. Well, these methods return a `Future` object that encapsulates the value that will be eventually returned in response to the query. Sohva is based on the http library [Dispatch](http://dispatch.databinder.net/Dispatch.html), so to understand what the `Promise` object does, take a look at the documentation of this project.
 
-In the `sync` package, all calls are made synchronous by waiting for the server response before unpacking the returned value and return it (or turn it into an exception if needed). Using blocking calls may look easier when starting to work with Sohva, but actually, once you understood the power of `Promise`s, you will probably continue using Sohva by importing only `gnieh.sohva._`. It exposes the same classes and methods but returning `Promise`s holding the result
+In the `sync` package, all calls are made synchronous by waiting for the server response before unpacking the returned value and return it (or turn it into an exception if needed). Using blocking calls may look easier when starting to work with Sohva, but actually, once you understood the power of `Future`s, you will probably continue using Sohva by importing `gnieh.sohva.async._`. It exposes the same classes and methods but returning `Future`s holding the result
 
 Working With Sessions, Authentication and Friends
 -------------------------------------------------
 
 One other nice feature of couchdb, is that it provides user management, authentication and authorization out of the box.
-So why would you rebuild an entirely new user management system for your applicaiton if your database already provides all you need?
+So why would you rebuild an entirely new user management system for your application if your database already provides all you need?
 That is why Sohva provides a simple way to manage users and sessions so you can benefit from it directly.
 
 The `CouchClient` provides user management methods in an object called `users`
