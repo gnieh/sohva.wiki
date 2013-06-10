@@ -135,4 +135,4 @@ authTest.saveDoc(Test("test2", "this is another test document"))
 API Documentation
 -----------------
 
-The ScalaDoc can be found there: http://www.gnieh.org/sohva/api/
+The ScalaDoc can be found there: http://sohva.gnieh.org/v0.3/
