@@ -5,4 +5,5 @@ You may find here resources on Sohva
 * [Automatic Conflict Resolution](wiki/Automatic-Conflict-Resolution)
 * [Being Notified About Changes](wiki/Being-Notified-About-Changes)
 * [Sohva DSL](wiki/Design-Document-DSL)
-* [API Documentation](http://www.gnieh.org/sohva/api)
+* [Test Framework](wiki/Test-Framework)
+* [API Documentation](http://sohva.gnieh.org/v0.3/)
