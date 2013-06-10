@@ -6,18 +6,18 @@ To use sohva in your project, if you are using maven, just add the following dep
 ```xml
 <dependency>
   <groupId>org.gnieh</groupId>
-  <artifactId>sohva_${scala.version}</artifactId>
-  <version>0.2</version>
+  <artifactId>sohva-client_${scala.version}</artifactId>
+  <version>0.3</version>
 </dependency>
 ```
 
 If you are using sbt, simply add the following line to your project descriptor:
 
 ```scala
-libraryDependencies += "org.gnieh" %% "sohva" % "0.2"
+libraryDependencies += "org.gnieh" %% "sohva-client" % "0.3"
 ```
 
-Sohva is compiled against scala `2.9.2` and `2.10`
+Sohva is compiled against scala `2.9.3` and `2.10`
 
 Basic Usage
 -----------
