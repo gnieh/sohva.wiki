@@ -6,4 +6,4 @@ You may find here resources on Sohva
 * [Being Notified About Changes](wiki/Being-Notified-About-Changes)
 * [Sohva DSL](wiki/Design-Document-DSL)
 * [Test Framework](wiki/Test-Framework)
-* [API Documentation](http://sohva.gnieh.org/v0.3/)
+* [API Documentation](http://sohva.gnieh.org/v0.4/)
