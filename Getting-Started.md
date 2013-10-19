@@ -7,14 +7,14 @@ To use sohva in your project, if you are using maven, just add the following dep
 <dependency>
   <groupId>org.gnieh</groupId>
   <artifactId>sohva-client_${scala.version}</artifactId>
-  <version>0.3</version>
+  <version>0.4</version>
 </dependency>
 ```
 
 If you are using sbt, simply add the following line to your project descriptor:
 
 ```scala
-libraryDependencies += "org.gnieh" %% "sohva-client" % "0.3"
+libraryDependencies += "org.gnieh" %% "sohva-client" % "0.4"
 ```
 
 Sohva is compiled against scala `2.9.3` and `2.10`
@@ -97,6 +97,11 @@ Did you noticed so far we imported stuffs from `gnieh.sohva.sync` package? Thus,
 Actually, by default, all the methods that send requests to the database server do this in an asynchronous way and return immediately. So _what if this method returns a document fetched from the server?_ you'll ask. Well, these methods return a `Future` object that encapsulates the value that will be eventually returned in response to the query. Sohva is based on the http library [Dispatch](http://dispatch.databinder.net/Dispatch.html), so to understand what the `Promise` object does, take a look at the documentation of this project.
 
 In the `sync` package, all calls are made synchronous by waiting for the server response before unpacking the returned value and return it (or turn it into an exception if needed). Using blocking calls may look easier when starting to work with Sohva, but actually, once you understood the power of `Future`s, you will probably continue using Sohva by importing `gnieh.sohva.async._`. It exposes the same classes and methods but returning `Future`s holding the result
+
+Explicit Failure Management
+---------------------------
+
+The package `gnieh.sohva.control` contains the interface that allows to explicitly manage failures, having results of type [Try](http://www.scala-lang.org/files/archive/api/current/#scala.util.Try). The calls are synchronous as with interfaces in `gnieh.sohva.sync`.
 
 Working With Sessions, Authentication and Friends
 -------------------------------------------------
