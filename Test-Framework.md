@@ -6,7 +6,7 @@ a specific module is published to maven central repository. To use it in your te
 
 ```scala
 // sbt
-libraryDependencies ++= "org.gnieh" %% "sohva-testing" % "0.3"
+libraryDependencies ++= "org.gnieh" %% "sohva-testing" % "0.4"
 ```
 
 ```xml
@@ -14,7 +14,7 @@ libraryDependencies ++= "org.gnieh" %% "sohva-testing" % "0.3"
 <dependency>
   <groupId>org.gnieh</groupId>
   <artifactId>sohva-testing_${scala.version}</artifactId>
-  <version>0.3</version>
+  <version>0.4</version>
 </dependency>
 ```
 
