@@ -118,13 +118,19 @@ val created = couch.users.add("username", "password")
 
 This call will create a new user with the given `username` and `password`.
 
-Until now, all the queries we sent to the couchdb instance were anonymous. If you want to start sending authenticated requests you will need to start a session
+Until now, all the queries we sent to the couchdb instance were anonymous. If you want to start sending authenticated requests you will need to start a session.
+Two kinds of sessions are available to the user:
+* Cookie based authentication session,
+* OAuth session
 
+### Cookie Based Authentication Session
+
+To start a cookie based session just call
 ```scala
-val session = couch.startSession
+val session = couch.startCookieSession
 ```
 
-The `CouchSession` object returned exposes merely the same interface as `CouchClient` plus some methods to login, logout, test login status, current user, current roles, ... All the queries sent from a `CouchSession` belong to the same session, and are authenticated (if you logged in of course). To login, simply run
+The `CookieSession` object returned exposes merely the same interface as `CouchClient` plus some methods to login, logout, test login status, current user, current roles, ... All the queries sent from a `CouchSession` belong to the same session, and are authenticated (if you logged in of course). To login, simply run
 
 ```scala
 session.login("username", "password")
@@ -136,8 +142,18 @@ From now on (and as long as you do not logout or the session does not expire), a
 val authTest = session.database("test")
 authTest.saveDoc(Test("test2", "this is another test document"))
 ```
+### OAuth Session
+
+To start an OAuth session just call
+```scala
+val session = couch.startOAuthSession("consumerKey", "consumerSecret", "token", "secret")
+```
+
+The `OAuthSession` interface is merely the same as for cookie based session, but has no `login` nor `logout` methods which do not make any sense in the case of OAuth.
+
+To see how OAuth can be configured in couchdb, pleader refer to the [documentation](http://docs.couchdb.org/en/latest/config/auth.html#http-oauth-configuration).
 
 API Documentation
 -----------------
 
-The ScalaDoc can be found there: http://sohva.gnieh.org/v0.3/
+The ScalaDoc can be found there: http://sohva.gnieh.org/v0.5/
