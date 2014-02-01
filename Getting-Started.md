@@ -7,7 +7,7 @@ To use sohva in your project, if you are using maven, just add the following dep
 <dependency>
   <groupId>org.gnieh</groupId>
   <artifactId>sohva-client_${scala.version}</artifactId>
-  <version>0.4</version>
+  <version>0.5</version>
 </dependency>
 ```
 
