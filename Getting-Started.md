@@ -14,7 +14,7 @@ To use sohva in your project, if you are using maven, just add the following dep
 If you are using sbt, simply add the following line to your project descriptor:
 
 ```scala
-libraryDependencies += "org.gnieh" %% "sohva-client" % "0.4"
+libraryDependencies += "org.gnieh" %% "sohva-client" % "0.5"
 ```
 
 Sohva is compiled against scala `2.9.3` and `2.10`
