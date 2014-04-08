@@ -1,3 +1,7 @@
+**This page is obsolete**: Starting with version 1.0.0, the change stream is implemented as an [`Observable`](http://rxscala.github.io/scaladoc/index.html#rx.lang.scala.Observable) and is no longer implemented with some sort of degenerated API.
+
+***
+
 CouchDB exposes an API that allows clients to be notified about any change in near real-time.
 Sohva is now able to register handlers that are called whenever a change occurs in a database.
 
