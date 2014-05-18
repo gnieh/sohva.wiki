@@ -4,7 +4,7 @@ Sohva version 1.0.0 introduced some breaking changes in order to make the API mo
    - a dependency to [Akka](http://akka.io/) (which is marked as provide by both spray and sohva),
    - an implicit [ActorSystem](http://doc.akka.io/api/akka/2.3.2/#akka.actor.ActorSystem) in scope when creating the `CouchClient`,
    - an implicit [Timeout](http://doc.akka.io/api/akka/2.3.2/#akka.util.Timeout) in scope when creating the `CouchClient`,
- - The asynchronous API (in `gnieh.sohva.async` package) does not return optional document when saving/patching. It returns the new document revision if change was saved, or an error if something went wrong,
+ - The API does not return optional document when saving/patching anymore. It returns the new document revision if change was saved, or an error if something went wrong,
  - On does not have to choose the view types when creating the view, but when querying it. This is e.g. necessary because types between reduced and non reduced views may differ. This means that instead of writing
 ```scala
 val view = db.design("my-design").view[Key, Value, Doc]("my-view")
