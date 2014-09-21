@@ -6,9 +6,9 @@ Sohva has a dependency on akka-actors but with provided scope, this means that y
 
 for example if you are using sbt:
 ```scala
-libraryDependencies += "org.gnieh" %% "sohva-client" % "1.0.0-SNAPSHOT"
+libraryDependencies += "org.gnieh" %% "sohva-client" % "1.0.0"
 
-libraryDependencies += "com.typesafe.akka" %% "akka-actor" % "2.3.0"
+libraryDependencies += "com.typesafe.akka" %% "akka-actor" % "2.3.6"
 ```
 
 Support for scala 2.9.x series was dropped in this version, and is only compiled against scala 2.10.
