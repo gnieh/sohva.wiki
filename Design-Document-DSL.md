@@ -1,3 +1,5 @@
+**This module is deprecated and is not maintained anymore after sohva 0.3**
+
 From version 0.3 onward, Sohva has an experimental DSL for CouchDB design documents.
 It allows you to write Scala code that is type-checked and translated to javascript at compile time. It relies on [js-scala](https://github.com/js-scala/js-scala), which in turn relies on [LMS](https://github.com/TiarkRompf/virtualization-lms-core), which uses [scala-virtualized](https://github.com/tiarkrompf/scala-virtualized/).
 
