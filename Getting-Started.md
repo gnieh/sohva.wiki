@@ -31,3 +31,7 @@ val couch = new CouchClient
 ```
 
 Then you can use it just like the [old version](https://github.com/gnieh/sohva/wiki/Getting-Started-Legacy#basic-usage).
+
+## API Documentation
+
+You can find the API documentation at http://gnieh.github.io/sohva/v1.0.0/
